@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Heart Pop</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #111;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: pop 1s ease-out forwards;
+    user-select: none;
+  }
+
+  @keyframes pop {
+    0% {
+      transform: scale(0);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.5);
+    }
+    100% {
+      transform: scale(2);
+      opacity: 0;
+      transform: translateY(-60px);
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<script>
+  document.addEventListener("click", function (e) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 1000);
+  });
+</script>
+
+</body>
+</html>
